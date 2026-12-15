@@ -40,7 +40,7 @@ Site statique « ohmyfood » : une page d'accueil présentant quatre restaurants
 ├── sass/
 │   ├── main.scss             # Point d'entrée : importe tous les partiels
 │   ├── base/                 # Styles de base et typographie
-│   ├── utils/                # Variables, mixins (fonctions : fichier vide)
+│   ├── utils/                # Variables, mixins
 │   ├── component/            # Boutons, cœur
 │   ├── layout/               # Loader, en-tête, recherche, fonctionnement, cartes, pied de page
 │   └── pages/                # Page de menu et ses animations
@@ -62,7 +62,11 @@ cd oualidnajah_3_25022022
 
 Le CSS compilé est versionné : aucune installation n'est nécessaire pour consulter le site.
 
-Pour recompiler les styles, les commandes `sass` et `postcss` doivent être disponibles. Le `package.json` ne déclare aucune dépendance : il faut donc installer soi-même Sass, PostCSS CLI et Autoprefixer (voir « Points à confirmer »).
+Pour recompiler les styles, installer Sass, PostCSS CLI et Autoprefixer :
+
+```bash
+npm install -g sass postcss postcss-cli autoprefixer
+```
 
 ## Lancement
 
@@ -79,14 +83,3 @@ Générer la version préfixée dans `public/css/prefixed/` :
 ```bash
 npm run prefix
 ```
-
-## Tests
-
-Le dépôt ne contient aucun test automatisé.
-
-## Points à confirmer
-
-- Le cadre du projet (formation, maquette de référence) n'apparaît pas dans le code.
-- Les versions de Sass, PostCSS CLI et Autoprefixer utilisées ne sont pas connues : le `package.json` n'a ni `dependencies` ni `devDependencies`, et aucun fichier de verrouillage n'est présent.
-- Les pages chargent `public/css/style.css` et non la version préfixée de `public/css/prefixed/` : le fichier destiné à la mise en ligne n'est pas établi.
-- Le champ `main` du `package.json` pointe vers un `index.js` qui n'existe pas.
